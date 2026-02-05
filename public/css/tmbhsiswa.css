@@ -1,0 +1,1282 @@
+/* ==============================
+   PALET WARNA AESTHETIC & EARTHY - TEMA ELEGANT
+   ============================== */
+:root {
+    /* Earthy & Muted Color Palette - Elegant */
+    --primary: #8a736f;            /* Clay brown - elegant */
+    --primary-light: #a1887f;      /* Light clay */
+    --primary-dark: #6d5c54;       /* Dark clay */
+    --primary-soft: rgba(138, 115, 111, 0.1);
+    
+    --secondary: #87a96b;          /* Sage green - natural */
+    --secondary-light: #9ab77c;    /* Light sage */
+    --secondary-dark: #6b8e23;     /* Dark sage */
+    --secondary-soft: rgba(135, 169, 107, 0.1);
+    
+    --accent: #d4b483;             /* Sand beige - warm */
+    --accent-light: #e0c9a6;       /* Light sand */
+    --accent-dark: #b89b70;        /* Dark sand */
+    --accent-soft: rgba(212, 180, 131, 0.1);
+    
+    /* Warna tambahan earthy */
+    --stone: #a9a9a9;              /* Stone grey */
+    --stone-light: #c0c0c0;        /* Light stone */
+    --stone-dark: #808080;         /* Dark stone */
+    --stone-soft: rgba(169, 169, 169, 0.1);
+    
+    /* Warna netral elegant dengan tone earthy */
+    --cream: #f8f4e9;              /* Cream - soft background */
+    --cream-light: #fffef9;        /* Light cream */
+    --cream-dark: #f0ebd8;         /* Dark cream */
+    
+    --paper: #f5f1e6;              /* Paper texture */
+    --parchment: #f9f3e9;          /* Parchment color */
+    
+    /* Warna teks - readable tapi soft */
+    --charcoal: #3c3c3c;           /* Dark grey - sangat readable */
+    --charcoal-light: #5a5a5a;     /* Medium grey */
+    --charcoal-muted: #7a7a7a;     /* Light grey */
+    
+    /* Background gradient aesthetic dengan earthy tone */
+    --gradient-bg: linear-gradient(135deg, 
+        #f8f4e9 0%, 
+        #f5f1e6 25%, 
+        #f9f3e9 50%, 
+        #f0ebd8 75%, 
+        #f8f4e9 100%);
+    
+    /* Gradient elegan earthy */
+    --gradient-primary: linear-gradient(135deg, 
+        rgba(138, 115, 111, 0.95) 0%, 
+        rgba(135, 169, 107, 0.9) 100%);
+    
+    --gradient-accent: linear-gradient(135deg, 
+        rgba(212, 180, 131, 0.9) 0%, 
+        rgba(169, 169, 169, 0.9) 100%);
+    
+    /* Shadow aesthetic dengan earthy tone */
+    --shadow-sm: 0 2px 8px rgba(138, 115, 111, 0.08);
+    --shadow-md: 0 4px 20px rgba(138, 115, 111, 0.12);
+    --shadow-lg: 0 8px 30px rgba(138, 115, 111, 0.15);
+    --shadow-xl: 0 15px 40px rgba(138, 115, 111, 0.18);
+    --shadow-soft: 0 10px 25px rgba(138, 115, 111, 0.15);
+    
+    /* Border radius elegant dengan sudut tumpul */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+    
+    /* Transitions smooth dengan earthy feel */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ==============================
+   RESET & BASE STYLES - EARTHY THEME
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--gradient-bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--charcoal);
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Background texture overlay earthy */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--primary-soft) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--secondary-soft) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--accent-soft) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 95%, var(--paper) 100%);
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==============================
+   ELEGANT CONTAINER - EARTHY STYLE
+   ============================== */
+.container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255, 254, 249, 0.95); /* Cream dengan transparansi */
+    border-radius: var(--radius-xl);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(138, 115, 111, 0.15);
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+/* Elegant border dengan gradient earthy */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--radius-xl);
+    padding: 1.5px;
+    background: linear-gradient(135deg, 
+        transparent 0%,
+        var(--primary-soft) 25%,
+        var(--secondary-soft) 50%,
+        var(--accent-soft) 75%,
+        transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Background pattern subtle dengan texture earthy */
+.container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--primary-soft) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--secondary-soft) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--accent-soft) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(245, 241, 230, 0.3) 2px, rgba(245, 241, 230, 0.3) 4px);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Hover effect untuk container */
+.container:hover {
+    box-shadow: 
+        var(--shadow-xl),
+        0 20px 60px rgba(138, 115, 111, 0.2);
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   ELEGANT HEADER - EARTHY TONE
+   ============================== */
+.container h3 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 2.8rem;
+    color: var(--charcoal);
+    position: relative;
+    padding-bottom: 1.2rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Underline elegant earthy */
+.container h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        var(--primary), 
+        var(--secondary), 
+        var(--accent));
+    border-radius: 1px;
+    opacity: 0.8;
+}
+
+/* Decorative element geometric earthy */
+.container h3::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 8px;
+    opacity: 0.7;
+    box-shadow: 
+        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+        0 4px 8px rgba(138, 115, 111, 0.2);
+}
+
+/* ==============================
+   FORM ELEMENTS - EARTHY ELEGANT STYLE
+   ============================== */
+form {
+    position: relative;
+    z-index: 2;
+}
+
+/* Form Group dengan animasi masuk earthy */
+.mb-3 {
+    margin-bottom: 2.2rem !important;
+    position: relative;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideUpElegant 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.mb-3:nth-child(1) { animation-delay: 0.1s; }
+.mb-3:nth-child(2) { animation-delay: 0.2s; }
+.mb-3:nth-child(3) { animation-delay: 0.3s; }
+.mb-3:nth-child(4) { animation-delay: 0.4s; }
+.mb-3:nth-child(5) { animation-delay: 0.5s; }
+.mb-3:nth-child(6) { animation-delay: 0.6s; }
+.mb-3:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes slideUpElegant {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Labels elegant earthy */
+.form-label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--charcoal-light);
+    letter-spacing: 0.3px;
+    transition: var(--transition-smooth);
+    position: relative;
+    padding-left: 1.8rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.form-label::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--primary);
+    transition: var(--transition-smooth);
+    opacity: 0.8;
+}
+
+/* Special styling for radio group label */
+.form-label.d-block {
+    padding-left: 0;
+    font-weight: 600;
+    color: var(--primary-dark);
+    border-bottom: 1px solid var(--primary-soft);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-label.d-block::before {
+    display: none;
+}
+
+/* Input Fields elegant earthy */
+.form-control, .form-select {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: var(--cream-dark);
+    border: 1.5px solid rgba(138, 115, 111, 0.2);
+    border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+    box-shadow: 
+        var(--shadow-sm),
+        inset 0 1px 3px rgba(255, 255, 255, 0.5);
+    outline: none;
+    font-family: inherit;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236d5c54' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.4rem center;
+    background-size: 16px 12px;
+}
+
+/* Placeholder styling earthy */
+.form-control::placeholder {
+    color: var(--stone-dark);
+    font-weight: 300;
+    opacity: 0.7;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+}
+
+/* Focus state elegant earthy */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    background: var(--cream-light);
+    box-shadow: 
+        0 0 0 4px var(--primary-soft),
+        var(--shadow-md),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Hover state earthy */
+.form-control:hover:not(:focus),
+.form-select:hover:not(:focus) {
+    border-color: var(--primary-light);
+    background: var(--cream);
+    box-shadow: 
+        var(--shadow-sm),
+        inset 0 1px 3px rgba(255, 255, 255, 0.6);
+}
+
+/* Valid state indicator earthy */
+.form-control:valid,
+.form-select:valid {
+    border-color: var(--secondary);
+    background: linear-gradient(to right, 
+        var(--cream-dark) 0%, 
+        var(--secondary-soft) 100%);
+}
+
+/* ==============================
+   RADIO BUTTON STYLING - EARTHY ELEGANT
+   ============================== */
+.form-check-inline {
+    margin-right: 2rem;
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.form-check-inline:hover {
+    background: var(--primary-soft);
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.3rem;
+    margin-right: 0.5rem;
+    border: 2px solid rgba(138, 115, 111, 0.3);
+    background-color: var(--cream-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 
+        0 0 0 2px var(--primary-soft),
+        inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.form-check-label {
+    font-weight: 400;
+    color: var(--charcoal);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    padding-left: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-check-input:checked + .form-check-label {
+    color: var(--primary-dark);
+    font-weight: 500;
+}
+
+/* Custom radio button appearance earthy */
+.form-check-input[type="radio"] {
+    border-radius: 50%;
+}
+
+.form-check-input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--cream-light);
+    border-radius: 50%;
+}
+
+/* Radio button hover effect earthy */
+.form-check-inline:hover .form-check-input:not(:checked) {
+    border-color: var(--primary-light);
+}
+
+.form-check-inline:hover .form-check-label {
+    color: var(--primary-light);
+}
+
+/* ==============================
+   BUTTONS - EARTHY ELEGANT STYLE
+   ============================== */
+
+/* SUBMIT BUTTON dengan earthy gradient */
+.btn-primary {
+    background: linear-gradient(135deg, 
+        rgba(138, 115, 111, 0.95) 0%, 
+        rgba(135, 169, 107, 0.9) 100%);
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 1.1rem 3.2rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    box-shadow: 
+        var(--shadow-soft),
+        0 6px 15px rgba(138, 115, 111, 0.3);
+    letter-spacing: 0.5px;
+    z-index: 1;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Button icon earthy */
+.btn-primary::before {
+    content: '✓';
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+/* Hover effect earthy */
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        var(--shadow-lg),
+        0 15px 30px rgba(138, 115, 111, 0.4);
+    letter-spacing: 1.2px;
+}
+
+.btn-primary:hover::before {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* Active state earthy */
+.btn-primary:active {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 
+        var(--shadow-md),
+        0 5px 15px rgba(138, 115, 111, 0.3);
+}
+
+/* Glow effect earthy */
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        var(--primary), 
+        var(--secondary), 
+        var(--accent), 
+        var(--stone));
+    border-radius: var(--radius-full);
+    z-index: -1;
+    opacity: 0;
+    transition: var(--transition-smooth);
+    filter: blur(8px);
+}
+
+.btn-primary:hover::after {
+    opacity: 0.5;
+    animation: rotateGlowEarthy 3s linear infinite;
+}
+
+@keyframes rotateGlowEarthy {
+    0% { 
+        transform: rotate(0deg) scale(1); 
+        opacity: 0.5;
+    }
+    50% { 
+        transform: rotate(180deg) scale(1.05); 
+        opacity: 0.3;
+    }
+    100% { 
+        transform: rotate(360deg) scale(1); 
+        opacity: 0.5;
+    }
+}
+
+/* Ripple effect earthy */
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at center, 
+        rgba(255, 255, 255, 0.3) 0%, 
+        transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.btn-primary:hover::after {
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+/* ==============================
+   FORM VALIDATION STYLING EARTHY
+   ============================== */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #b8735a;
+    background: linear-gradient(to right, 
+        rgba(184, 115, 90, 0.1) 0%, 
+        transparent 100%);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23b8735a'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23b8735a' stroke='none'/%3e%3c/svg%3e"),
+                    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b8735a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 3.2rem center, right 1.4rem center;
+    background-size: 12px 12px, 16px 12px;
+    animation: gentleShake 0.5s ease;
+}
+
+@keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.invalid-feedback {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #b8735a;
+    font-weight: 400;
+    opacity: 0;
+    transform: translateY(-5px);
+    animation: fadeInUp 0.3s ease forwards;
+    font-family: 'Inter', sans-serif;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   DECORATIVE ELEMENTS EARTHY
+   ============================== */
+.form-decoration {
+    position: absolute;
+    top: 50%;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+    z-index: 0;
+    animation: floatDecoration 15s ease-in-out infinite;
+    mix-blend-mode: multiply;
+}
+
+.form-decoration:nth-child(2) {
+    top: 20%;
+    right: -80px;
+    left: auto;
+    background: var(--secondary-soft);
+    animation-delay: -5s;
+}
+
+.form-decoration:nth-child(3) {
+    bottom: 10%;
+    left: -60px;
+    background: var(--primary-soft);
+    width: 150px;
+    height: 150px;
+    animation-delay: -10s;
+}
+
+@keyframes floatDecoration {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+/* ==============================
+   FORM FIELD FOCUS INDICATOR EARTHY
+   ============================== */
+.mb-3:focus-within .form-label {
+    color: var(--primary-dark);
+    transform: translateX(5px);
+}
+
+.mb-3:focus-within .form-label::before {
+    color: var(--secondary-dark);
+    transform: translateY(-50%) scale(1.2);
+}
+
+/* ==============================
+   SUCCESS & ERROR MESSAGES EARTHY
+   ============================== */
+.alert-success {
+    background: linear-gradient(135deg, 
+        rgba(135, 169, 107, 0.15) 0%, 
+        rgba(154, 183, 124, 0.1) 100%);
+    border: 1px solid rgba(135, 169, 107, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--secondary-dark);
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    backdrop-filter: blur(5px);
+}
+
+.alert-success::before {
+    content: '✓';
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--secondary);
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.alert-success .message {
+    padding-left: 2rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, 
+        rgba(184, 115, 90, 0.15) 0%, 
+        rgba(160, 82, 45, 0.1) 100%);
+    border: 1px solid rgba(184, 115, 90, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    color: #8B4513;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    backdrop-filter: blur(5px);
+}
+
+.alert-danger::before {
+    content: '✕';
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #8B4513;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.alert-danger .message {
+    padding-left: 2rem;
+    font-family: 'Inter', sans-serif;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   TEXTURE OVERLAYS EARTHY
+   ============================== */
+.texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238a736f' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN EARTHY
+   ============================== */
+@media (max-width: 992px) {
+    .container {
+        max-width: 95%;
+        padding: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 2.5rem;
+        border-radius: var(--radius-lg);
+        margin: 1rem;
+    }
+    
+    .container h3 {
+        font-size: 2rem;
+        padding-bottom: 1rem;
+    }
+    
+    .container h3::before {
+        position: relative;
+        display: inline-block;
+        transform: none;
+        top: 0;
+        right: 0;
+        margin-left: 1rem;
+        vertical-align: middle;
+        width: 24px;
+        height: 24px;
+    }
+    
+    .form-control,
+    .form-select {
+        padding: 1rem 1.2rem;
+        font-size: 1rem;
+    }
+    
+    .btn-primary {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .form-decoration {
+        display: none;
+    }
+    
+    .form-check-inline {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        padding: 2rem 1.5rem;
+        border-radius: var(--radius-md);
+    }
+    
+    .container h3 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .container h3::before {
+        width: 20px;
+        height: 20px;
+        margin-left: 0.5rem;
+    }
+    
+    .container h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .mb-3 {
+        margin-bottom: 1.8rem !important;
+    }
+    
+    .form-label {
+        padding-left: 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* ==============================
+   CUSTOM SCROLLBAR EARTHY
+   ============================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream-dark);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, 
+        var(--primary), 
+        var(--secondary));
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, 
+        var(--primary-dark), 
+        var(--secondary-dark));
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   PAGE TRANSITION EARTHY
+   ============================== */
+@keyframes pageAppearEarthy {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.container {
+    animation: pageAppearEarthy 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==============================
+   FORM FIELD COUNTER EARTHY
+   ============================== */
+.char-counter {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--stone-dark);
+    font-weight: 300;
+    opacity: 0;
+    transition: var(--transition-smooth);
+    font-family: 'Courier New', monospace;
+}
+
+.form-control:focus + .char-counter {
+    opacity: 1;
+}
+
+/* ==============================
+   FORM SUBMISSION LOADING STATE EARTHY
+   ============================== */
+.btn-primary.loading {
+    pointer-events: none;
+    opacity: 0.8;
+    background: linear-gradient(135deg, 
+        rgba(138, 115, 111, 0.8) 0%, 
+        rgba(135, 169, 107, 0.7) 100%);
+}
+
+.btn-primary.loading::before {
+    content: '';
+    animation: loadingDotsEarthy 1.5s infinite;
+    background: var(--cream-light);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.btn-primary.loading::after {
+    content: '';
+    animation: loadingDotsEarthy 1.5s infinite 0.3s;
+    background: var(--cream-light);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+@keyframes loadingDotsEarthy {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ==============================
+   SPECIAL STYLING FOR SELECT OPTIONS EARTHY
+   ============================== */
+.form-select option {
+    padding: 0.8rem;
+    background: var(--cream-light);
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+}
+
+.form-select option:hover {
+    background: linear-gradient(to right, var(--primary-soft), var(--secondary-soft));
+    color: var(--primary-dark);
+}
+
+.form-select option:checked {
+    background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+    color: var(--primary-dark);
+    font-weight: 600;
+    border-left: 3px solid var(--primary);
+}
+
+/* ==============================
+   REQUIRED FIELD INDICATOR EARTHY
+   ============================== */
+.form-label.required::after {
+    content: ' *';
+    color: #b8735a;
+    font-weight: bold;
+    margin-left: 0.2rem;
+    font-size: 1.2em;
+    vertical-align: top;
+}
+
+/* ==============================
+   CUSTOM CHECKBOX EARTHY
+   ============================== */
+.custom-checkbox {
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none;
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: var(--cream);
+    border: 2px solid var(--primary-light);
+    border-radius: 6px;
+    transition: var(--transition-smooth);
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--primary);
+    border-color: var(--primary-dark);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .checkmark:after {
+    left: 9px;
+    top: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+/* ==============================
+   CUSTOM RANGE SLIDER EARTHY
+   ============================== */
+.custom-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--cream-dark);
+    outline: none;
+    margin: 15px 0;
+}
+
+.custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid var(--cream-light);
+    box-shadow: 0 2px 6px rgba(138, 115, 111, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.custom-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid var(--cream-light);
+    box-shadow: 0 2px 6px rgba(138, 115, 111, 0.3);
+}
+
+/* ==============================
+   CUSTOM FILE UPLOAD EARTHY
+   ============================== */
+.custom-file-upload {
+    display: inline-block;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    background: var(--cream);
+    border: 2px dashed var(--primary-light);
+    border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+    text-align: center;
+    width: 100%;
+    color: var(--charcoal-light);
+    font-weight: 500;
+}
+
+.custom-file-upload:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.custom-file-upload i {
+    margin-right: 10px;
+    color: var(--primary);
+}
+
+/* ==============================
+   TOOLTIP EARTHY
+   ============================== */
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-container .tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: var(--primary-dark);
+    color: var(--cream-light);
+    text-align: center;
+    border-radius: var(--radius-sm);
+    padding: 0.8rem;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-md);
+}
+
+.tooltip-container .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--primary-dark) transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+/* ==============================
+   PROGRESS BAR EARTHY
+   ============================== */
+.progress-bar-container {
+    width: 100%;
+    background-color: var(--cream-dark);
+    border-radius: var(--radius-full);
+    margin: 1rem 0;
+    overflow: hidden;
+    height: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: var(--radius-full);
+    transition: width 0.6s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+    );
+    z-index: 1;
+    background-size: 50px 50px;
+    animation: moveProgressStripes 2s linear infinite;
+}
+
+@keyframes moveProgressStripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 0; }
+}
+
+/* ==============================
+   PULSING ANIMATION EARTHY
+   ============================== */
+@keyframes pulseEarthy {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(138, 115, 111, 0.4);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(138, 115, 111, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(138, 115, 111, 0);
+    }
+}
+
+.pulse {
+    animation: pulseEarthy 2s infinite;
+}
+
+/* ==============================
+   PRINT STYLES EARTHY
+   ============================== */
+@media print {
+    .container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        background: white;
+    }
+    
+    .btn-primary,
+    .form-decoration,
+    .texture-overlay {
+        display: none;
+    }
+    
+    .form-control,
+    .form-select {
+        border: 1px solid #ccc;
+        background: white;
+    }
+}
